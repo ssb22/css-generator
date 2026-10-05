@@ -1783,7 +1783,8 @@ interacting with author-supplied stylesheets. */""")
     else: pfdmxExtra = []
     outfile.write('\n@-moz-document regexp("^(?!about:[^b]|chrome:|https?://('+"|".join([ # [^b] added because sites like Wordpress can populate their cookie-consent iframes from about:blank and we don't want those to go into light mode
   x.replace(".",r"\.") for x in """
-  bsky.app character.ai chat.deepseek.com chatgpt.com www.kimi.ai www.kimi.com
+  bsky.app character.ai chat.deepseek.com chatgpt.com
+  www.kimi.ai www.kimi.com app.zapia.com
   claude.ai discord.com duckduckgo.com github.com grid.iamkate.com
   learn.microsoft.com security.microsoft.com outlook.office365.com
   libbyapp.com lichess.org lichess1.org octopus.energy huggingface.co
