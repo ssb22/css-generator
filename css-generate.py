@@ -1583,6 +1583,11 @@ def do_one_stylesheet(pixelSize,colour,filename,debugStopAfter=0):
   css['input.oo-ui-inputWidget-input[type="checkbox"]']={'**opacity':'1'} # e.g. MediaWiki on Wenlin edit pages: please make current state more visible
   css['div.gl-display-flex input[type="checkbox"],div.gl-form-checkbox input[type="checkbox"]']={'**opacity':'1'} # GitLab had the same problem
 
+  css['body.mediawiki div.ve-ui-toolbar-group-editMode > span:first-child:before']={'content':'"Switch editor"'} # please at least make this one visible after source edit is no longer default
+  css['body.mediawiki ve-ui-toolbar-group-pageMenu > span:first-child:before']={'content':'"Page options"'}
+  css['body.mediawiki ve-ui-toolbar-group-notices > span:first-child:before']={'content':'"Notices"'}
+  css['body.mediawiki ve-ui-toolbar-group-help > span:first-child:before']={'content':'"Help"'}
+
   css['span.starRating-blank:empty:before']={'opacity':'0.5'} # Yellow Pages
 
   # Google's cookie-consent 2020-09 in 0.css with zoom is disorienting and requires scrolling down to the Accept button, potentially dozens of times per day unless you give up clearing cookies and let Google track you.
@@ -1793,7 +1798,7 @@ interacting with author-supplied stylesheets. */""")
   www.jw.org hub.jw.org docs.jw.org stream.jw.org assetsnffrgf-a.akamaihd.net
   www.newscientist.com www.quotev.com chat.qwen.ai
   www.reddit.com www.tiktok.com www.twitch.tv www.youtube.com x.com
-  gitlab.com codeberg.org forum.moonshot.ai
+  gitlab.com gitee.com codeberg.org forum.moonshot.ai
 """.strip().split()]+pfdmxExtra)+')).*") {')
     if not preapply_FfxDarkModeExceptions: outfile.write('\nFfxDarkModeExceptions */')
   outfile.write("""
