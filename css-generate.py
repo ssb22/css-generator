@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"Accessibility CSS Generator, (c) Silas S. Brown 2006-26.  Version 0.9945"
+"Accessibility CSS Generator, (c) Silas S. Brown 2006-26.  Version 0.9946"
 # Works on either Python 2 or Python 3
 
 # Website: https://ssb22.user.srcf.net/css/
@@ -2027,7 +2027,7 @@ def do_output(outList,outfile,debugStopAfter):
     outfile.write("}\n")
   return debugStopAfter
 
-def main():
+def generate_stylesheets():
   global outHTML
   if override_output_filename: outHTML=False
   if outHTML: print("<div id=pregen_download><h3>Download pre-generated low-vision stylesheets</h3><noscript>(If you switch on Javascript, there will be an interactive chooser here.&nbsp; Otherwise you can still choose manually from the links below.)</noscript><script><!-- \ndocument.write('Although Javascript is on, for some reason the interactive chooser failed to run on your particular browser. Falling back to the list below.'); //--></script><br><ul>")
@@ -2135,31 +2135,35 @@ alternate_server_for_https_requests = os.environ.get('CSS_HTTPS_SERVER',None) # 
 alternate_server_needs_css_extension = os.environ.get('CSS_HTTPS_SERVER_USE_EXTENSION',False)
 alternate_server_is_letsEncrypt = os.environ.get('CSS_HTTPS_SERVER_IS_LETSENCRYPT',False)
 
-if "version" in sys.argv or "--version" in sys.argv:
-  print (__doc__+"\nLicensed under the Apache License, Version 2.0")
-elif "adjuster-config" in sys.argv:
-  # print out configuration options for Web Adjuster
-  # e.g. large-print-websites.appspot.com
-  ps = [] ; cs = [] ; ha = []
-  for p in pixel_sizes_to_generate:
-    if p==0: ps.append("0=unchanged size")
-    else: ps.append(str(p)+"="+str(p)+" pixels")
-  for d,f,rest in colour_schemes_to_generate:
-    cs.append(f+'='+d)
-    ha.append('text="%s" bgcolor="%s" link="%s" vlink="%s" alink="%s"' % (rest['text'],rest['background'],rest['link'],rest['visited'],'red'))
-  print("adjuster.options.headAppendCSS="+repr('http'+'://'+'ssb22.user.srcf.net/css/%s%s.css;'+','.join(ps)+';'+','.join(cs)))
-  print("adjuster.options.cssHtmlAttrs="+repr(';'.join(ha)))
-elif "desperate-debug" in sys.argv:
-  scheme,suffix,colour = colour_schemes_to_generate[0]
-  debugStopAfter=1
-  while not do_one_stylesheet(chop_pixel_size,colour,"debug%04d.css" % debugStopAfter,debugStopAfter):
-    print("Generated debug stylesheet debug%04d.css" % debugStopAfter)
-    debugStopAfter += 1
-elif "chop" in sys.argv:
-  do_binary_chop = True
-  binary_chop_results = "".join(sys.argv[sys.argv.index("chop")+1:])
-  scheme,suffix,colour = colour_schemes_to_generate[0]
-  filename="%d%s.css" % (chop_pixel_size,suffix)
-  do_one_stylesheet(chop_pixel_size,colour,filename)
-  print("Generated debug stylesheet: "+filename)
-else: main()
+def main():
+  global do_binary_chop, binary_chop_results
+  if "version" in sys.argv or "--version" in sys.argv:
+    print (__doc__+"\nLicensed under the Apache License, Version 2.0")
+  elif "adjuster-config" in sys.argv:
+    # print out configuration options for Web Adjuster
+    # e.g. large-print-websites.appspot.com
+    ps = [] ; cs = [] ; ha = []
+    for p in pixel_sizes_to_generate:
+      if p==0: ps.append("0=unchanged size")
+      else: ps.append(str(p)+"="+str(p)+" pixels")
+    for d,f,rest in colour_schemes_to_generate:
+      cs.append(f+'='+d)
+      ha.append('text="%s" bgcolor="%s" link="%s" vlink="%s" alink="%s"' % (rest['text'],rest['background'],rest['link'],rest['visited'],'red'))
+    print("adjuster.options.headAppendCSS="+repr('http'+'://'+'ssb22.user.srcf.net/css/%s%s.css;'+','.join(ps)+';'+','.join(cs)))
+    print("adjuster.options.cssHtmlAttrs="+repr(';'.join(ha)))
+  elif "desperate-debug" in sys.argv:
+    scheme,suffix,colour = colour_schemes_to_generate[0]
+    debugStopAfter=1
+    while not do_one_stylesheet(chop_pixel_size,colour,"debug%04d.css" % debugStopAfter,debugStopAfter):
+      print("Generated debug stylesheet debug%04d.css" % debugStopAfter)
+      debugStopAfter += 1
+  elif "chop" in sys.argv:
+    do_binary_chop = True
+    binary_chop_results = "".join(sys.argv[sys.argv.index("chop")+1:])
+    scheme,suffix,colour = colour_schemes_to_generate[0]
+    filename="%d%s.css" % (chop_pixel_size,suffix)
+    do_one_stylesheet(chop_pixel_size,colour,filename)
+    print("Generated debug stylesheet: "+filename)
+  else: generate_stylesheets()
+
+if __name__=="__main__": main()
