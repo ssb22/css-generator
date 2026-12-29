@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"Accessibility CSS Generator, (c) Silas S. Brown 2006-26.  Version 0.9945"
+"Accessibility CSS Generator, (c) Silas S. Brown 2006-26.  Version 0.9946"
 # Works on either Python 2 or Python 3
 
 # Website: https://ssb22.user.srcf.net/css/
